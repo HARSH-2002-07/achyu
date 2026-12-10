@@ -32,7 +32,12 @@ export async function POST(request: Request) {
     ["Name", name],
     ["Email", email],
     ["Phone", str(body?.phone, 40)],
-    ["Event type", str(body?.eventType, 80)],
+    [
+      "Event type",
+      str(body?.eventType, 80) === "Custom"
+        ? `Custom: ${str(body?.customEvent, 120) || "(not specified)"}`
+        : str(body?.eventType, 80),
+    ],
     ["Preferred date", str(body?.preferredDate, 20)],
     ["Vision", str(body?.vision, 4000)],
   ]);

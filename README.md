@@ -9,7 +9,7 @@ The whole site is **one continuous page** at `/`, so visitors never jump between
 
 1. **Hero**: a full-screen slideshow (celebrations, photo shoots, stays)
 2. **Two worlds**: image panels for Achyu Events and Achyu Ranthambore
-3. **Chapter 01, Achyu Events**: what we plan, how we work, gallery, availability, and the consultation form (`#consult`)
+3. **Chapter 01, Achyu Events**: what we plan, how we work, gallery, and the consultation form (`#consult`)
 4. **Chapter 02, Achyu Ranthambore**: hotels, photography and wedding shoots, how booking works, and the booking form (`#book`)
 5. **Contact**: phone, WhatsApp, email, address and a map
 

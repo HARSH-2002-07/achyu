@@ -12,12 +12,14 @@ const SERVICES = [
   "Hotel / rooms",
   "Photography & videography",
   "Wedding photo shoot",
+  "Custom",
 ] as const;
 
 const NATIONALITIES = ["Indian", "Foreign national"] as const;
 
 type FormState = {
   services: string[];
+  custom: string;
   name: string;
   phone: string;
   email: string;
@@ -31,6 +33,7 @@ type FormState = {
 
 const EMPTY: FormState = {
   services: ["Hotel / rooms"],
+  custom: "",
   name: "",
   phone: "",
   email: "",
@@ -121,6 +124,7 @@ export function BookingForm() {
     }));
 
   const wantsHotel = form.services.includes("Hotel / rooms");
+  const wantsCustom = form.services.includes("Custom");
   const today = new Date().toISOString().slice(0, 10);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -130,6 +134,8 @@ export function BookingForm() {
     const problem =
       form.services.length === 0
         ? "Please pick at least one service."
+        : wantsCustom && !form.custom.trim()
+          ? "Please tell us what you'd like under Custom."
         : !form.name.trim() || !form.phone.trim() || !form.email.trim()
           ? "Please fill in your name, phone / WhatsApp and email."
           : !form.nationality
@@ -212,6 +218,18 @@ export function BookingForm() {
           isOn={(o) => form.services.includes(o)}
           onToggle={toggleService}
         />
+        {wantsCustom && (
+          <Input
+            id="b-custom"
+            aria-label="What would you like to book?"
+            value={form.custom}
+            onChange={(e) => update("custom", e.target.value)}
+            placeholder="Tell us what you need — e.g. pre-wedding film, family trip, airport pick-up"
+            maxLength={200}
+            autoFocus
+            className={cn(fieldCls, "mt-3")}
+          />
+        )}
       </fieldset>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

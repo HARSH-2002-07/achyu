@@ -26,7 +26,6 @@ const SECTION_TO_NAV: Record<string, string> = {
   craft: "events",
   "how-we-work": "events",
   gallery: "events",
-  calendar: "events",
   consult: "events",
   contact: "contact",
 };

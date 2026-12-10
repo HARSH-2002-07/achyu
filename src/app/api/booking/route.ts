@@ -9,6 +9,7 @@ const SERVICES = [
   "Hotel / rooms",
   "Photography & videography",
   "Wedding photo shoot",
+  "Custom",
 ] as const;
 
 function bad(message: string) {
@@ -33,6 +34,8 @@ export async function POST(request: Request) {
     : [];
 
   if (services.length === 0) return bad("Please pick at least one service.");
+  const custom = services.includes("Custom") ? str(body?.custom, 200) : "";
+  if (services.includes("Custom") && !custom) return bad("Please tell us what you'd like under Custom.");
   if (!name) return bad("Please tell us your name.");
   if (!phone) return bad("Please add a phone or WhatsApp number.");
   if (!email || !EMAIL_RE.test(email)) return bad("Please enter a valid email address.");
@@ -48,6 +51,7 @@ export async function POST(request: Request) {
 
   const rows: [string, string | undefined][] = [
     ["Services", services.join(", ")],
+    ["Custom request", custom],
     ["Name", name],
     ["Phone / WhatsApp", phone],
     ["Email", email],

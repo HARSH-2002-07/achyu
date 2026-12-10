@@ -11,7 +11,6 @@ import { RanthamboreBody } from "@/components/ranthambore/ranthambore-body";
 import { Craft } from "@/components/site/craft";
 import { Process } from "@/components/site/process";
 import { Gallery } from "@/components/site/gallery";
-import { Calendar } from "@/components/site/calendar";
 import { Consultation } from "@/components/site/consultation";
 
 /**
@@ -41,7 +40,6 @@ export default function Home() {
         <Craft />
         <Process />
         <Gallery />
-        <Calendar />
         <Consultation />
 
         <Chapter

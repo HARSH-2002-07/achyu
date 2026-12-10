@@ -19,6 +19,7 @@ const EVENT_TYPES = [
   "Birthdays",
   "Parties & Anniversaries",
   "Work & Corporate",
+  "Custom",
   "Not sure yet — let's talk",
 ];
 
@@ -30,6 +31,7 @@ export function Consultation() {
     email: "",
     phone: "",
     eventType: "",
+    customEvent: "",
     preferredDate: "",
     vision: "",
     company: "",
@@ -121,6 +123,7 @@ export function Consultation() {
                         email: "",
                         phone: "",
                         eventType: "",
+                        customEvent: "",
                         preferredDate: "",
                         vision: "",
                         company: "",
@@ -212,6 +215,22 @@ export function Consultation() {
                       </Select>
                     </div>
                   </div>
+
+                  {form.eventType === "Custom" && (
+                    <div className="space-y-2">
+                      <Label htmlFor="customEvent" className="text-[var(--charcoal)] font-sans text-sm">
+                        What kind of event?
+                      </Label>
+                      <Input
+                        id="customEvent"
+                        value={form.customEvent}
+                        onChange={(e) => update("customEvent", e.target.value)}
+                        placeholder="e.g. engagement, baby shower, housewarming, reunion"
+                        maxLength={120}
+                        className="bg-[var(--paper)] border-[var(--border)] focus-visible:ring-[var(--terracotta)]/40"
+                      />
+                    </div>
+                  )}
 
                   <div className="space-y-2">
                     <Label htmlFor="preferredDate" className="text-[var(--charcoal)] font-sans text-sm">
