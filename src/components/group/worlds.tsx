@@ -8,19 +8,8 @@ import { cn } from "@/lib/utils";
 
 const WORLDS = [
   {
-    key: "ranthambore",
-    n: "01",
-    name: "Ranthambore",
-    title: "Achyu Ranthambore",
-    body: "Tiger safaris, hotel stays, Gypsy & Canter bookings, wildlife photography and wedding shoots.",
-    tags: ["Safari", "Hotels", "Gypsy & Canter", "Photography"],
-    href: "#ranthambore",
-    cta: "Explore Ranthambore",
-    image: IMAGES.ranthambore.tigerRoad,
-  },
-  {
     key: "events",
-    n: "02",
+    n: "01",
     name: "Events",
     title: "Achyu Events",
     body: "Weddings, birthdays, parties and work events — planned the way we'd want our own.",
@@ -28,6 +17,17 @@ const WORLDS = [
     href: "#events",
     cta: "Explore Events",
     image: IMAGES.events.craft.weddings,
+  },
+  {
+    key: "ranthambore",
+    n: "02",
+    name: "Ranthambore",
+    title: "Achyu Ranthambore",
+    body: "Hotel stays near the park, photography and videography, and wedding shoots.",
+    tags: ["Hotels", "Photography", "Wedding shoots"],
+    href: "#ranthambore",
+    cta: "Explore Ranthambore",
+    image: IMAGES.heroSlides.stays,
   },
 ];
 
@@ -49,8 +49,8 @@ export function Worlds() {
             </h2>
           </div>
           <p className="max-w-sm font-sans text-base text-[var(--charcoal)]/70 leading-relaxed">
-            Same people, same care — whether you&apos;re here for a tiger
-            safari or a wedding.
+            Same people, same care — whether it&apos;s your wedding or a
+            weekend in Ranthambore.
           </p>
         </FadeIn>
 

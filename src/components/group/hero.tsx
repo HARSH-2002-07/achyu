@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils";
 
 const SLIDES = [
   {
-    key: "safari",
-    label: "Safari",
-    word: "wild safaris.",
-    line: "Tiger safaris in Ranthambore National Park, with Gypsy & Canter bookings handled for you.",
-    image: IMAGES.heroSlides.safari,
-    alt: "A tiger walking towards a safari jeep in a dry forest",
+    key: "events",
+    label: "Celebrations",
+    word: "celebrations.",
+    line: "Weddings, birthdays, parties and work events — planned with care.",
+    image: IMAGES.heroSlides.events,
+    alt: "A couple performing a wedding ritual under a floral canopy",
   },
   {
     key: "stays",
@@ -25,18 +25,10 @@ const SLIDES = [
     alt: "A resort swimming pool surrounded by green trees",
   },
   {
-    key: "events",
-    label: "Celebrations",
-    word: "celebrations.",
-    line: "Weddings, birthdays, parties and work events — planned with care.",
-    image: IMAGES.heroSlides.events,
-    alt: "A couple performing a wedding ritual under a floral canopy",
-  },
-  {
     key: "shoots",
     label: "Photo shoots",
     word: "wedding shoots.",
-    line: "Wedding and wildlife photography among Ranthambore's forts, lakes and forests.",
+    line: "Pre-wedding and wedding photography among Ranthambore's forts, lakes and havelis.",
     image: IMAGES.heroSlides.shoots,
     alt: "A couple in traditional Indian wedding attire",
   },
@@ -155,22 +147,22 @@ export function GroupHero() {
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="#book"
+              href="#consult"
               className="inline-flex items-center justify-center rounded-full bg-[var(--terracotta)] px-7 py-3.5 text-sm md:text-base font-medium text-[var(--paper)] shadow-[0_14px_40px_-12px_rgba(201,123,92,0.8)] hover:bg-[var(--terracotta-deep)] transition-colors"
             >
-              Book a safari
+              Plan an event
             </a>
             <a
-              href="#consult"
+              href="#book"
               className="inline-flex items-center justify-center rounded-full border border-[var(--paper)]/40 bg-[var(--paper)]/10 backdrop-blur-sm px-7 py-3.5 text-sm md:text-base font-medium text-[var(--paper)] hover:bg-[var(--paper)]/20 transition-colors"
             >
-              Plan an event
+              Book a stay
             </a>
           </div>
         </div>
 
         {/* Division indicators */}
-        <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-3 border-t border-[var(--paper)]/20 pt-5" role="tablist" aria-label="What Achyu does">
+        <div className="mt-10 grid grid-cols-3 gap-x-4 gap-y-3 border-t border-[var(--paper)]/20 pt-5" role="tablist" aria-label="What Achyu does">
           {SLIDES.map((s, i) => (
             <button
               key={s.key}

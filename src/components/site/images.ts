@@ -2,8 +2,8 @@
  * All imagery for the Achyu site.
  *
  * Photos are from Unsplash (free licence, https://unsplash.com/license).
- * To use your own: drop files into /public (e.g. /public/photos/tiger.jpg)
- * and replace the value with "/photos/tiger.jpg".
+ * To use your own: drop files into /public (e.g. /public/photos/hotel.jpg)
+ * and replace the value with "/photos/hotel.jpg".
  */
 const u = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -11,7 +11,6 @@ const u = (id: string, w = 1600) =>
 export const IMAGES = {
   // Group hero slideshow
   heroSlides: {
-    safari: u("1771922366364-ac57a091dc34", 2200), // tiger walking towards a safari jeep
     stays: u("1695124571367-bfa0878685c5", 2200), // resort pool among green trees
     events: u("1587271407850-8d438ca9fdf2", 2200), // wedding ritual under a floral canopy
     shoots: u("1630526720753-aa4e71acf67d", 2200), // couple in traditional wedding attire
@@ -19,13 +18,9 @@ export const IMAGES = {
 
   ranthambore: {
     chapter: u("1788847099375-b67141fb00d0", 2200), // lake and forest seen through a fort wall
-    safari: u("1615824996195-f780bba7cfab"), // tiger resting on a log
     hotels: u("1676193360826-efb5a8dfbb8c"), // heritage hotel room
-    vehicles: u("1554380726-5bd6b17b42e5"), // safari vehicles on a forest track
-    photography: u("1655980868066-027183c6f464"), // tiger in a tree
+    photography: u("1519689950823-0a2251441815"), // videographer filming outdoors
     wedding: u("1630526720753-aa4e71acf67d"), // couple in traditional attire
-    fort: u("1788847099240-0870b07e90ad"), // red stone gateway
-    tigerRoad: u("1690792422227-95d9afa03027"), // tiger crossing a forest road
   },
 
   events: {

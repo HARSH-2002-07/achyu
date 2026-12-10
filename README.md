@@ -7,10 +7,10 @@ Tailwind CSS 4 and a handful of Radix UI primitives.
 
 The whole site is **one continuous page** at `/`, so visitors never jump between separate pages:
 
-1. **Hero**: a full-screen slideshow (safari, stays, celebrations, photo shoots)
-2. **Two worlds**: image panels for Achyu Ranthambore and Achyu Events
-3. **Chapter 01, Achyu Ranthambore**: services, safari guide, how booking works, and the safari + hotel booking form (`#book`)
-4. **Chapter 02, Achyu Events**: what we plan, how we work, gallery, availability, and the consultation form (`#consult`)
+1. **Hero**: a full-screen slideshow (celebrations, photo shoots, stays)
+2. **Two worlds**: image panels for Achyu Events and Achyu Ranthambore
+3. **Chapter 01, Achyu Events**: what we plan, how we work, gallery, availability, and the consultation form (`#consult`)
+4. **Chapter 02, Achyu Ranthambore**: hotels, photography and wedding shoots, how booking works, and the booking form (`#book`)
 5. **Contact**: phone, WhatsApp, email, address and a map
 
 The nav highlights the business you're currently scrolling through. The old `/events` and

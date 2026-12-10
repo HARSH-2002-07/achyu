@@ -5,19 +5,19 @@ import { WhatsAppIcon } from "./whatsapp";
 
 const COLS = [
   {
-    title: "Ranthambore",
-    links: [
-      { href: "#safari-services", label: "Safari & hotels" },
-      { href: "#safari-guide", label: "Safari guide" },
-      { href: "#book", label: "Book a safari" },
-    ],
-  },
-  {
     title: "Events",
     links: [
       { href: "#craft", label: "What we plan" },
       { href: "#gallery", label: "Past events" },
       { href: "#consult", label: "Plan an event" },
+    ],
+  },
+  {
+    title: "Ranthambore",
+    links: [
+      { href: "#stays", label: "Stays & shoots" },
+      { href: "#stays-steps", label: "How booking works" },
+      { href: "#book", label: "Book a stay" },
     ],
   },
 ];
@@ -36,8 +36,8 @@ export function Footer() {
               <span className="font-serif text-3xl text-[var(--paper)]">Achyu Group</span>
             </div>
             <p className="mt-4 max-w-sm font-sans text-sm md:text-base text-[var(--paper)]/70 leading-relaxed">
-              A family business from Ranthambore Road — tiger safaris, stays
-              and photography, and events planned with care.
+              A family business from Ranthambore Road — events planned with
+              care, plus stays and photo shoots in Ranthambore.
             </p>
           </div>
 

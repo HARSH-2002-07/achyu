@@ -1,4 +1,4 @@
-import { Bus, CarFront, Clock, Globe, MapPinned, Binoculars, Phone } from "lucide-react";
+import { MapPinned, Phone } from "lucide-react";
 import { FadeIn } from "@/components/site/fade-in";
 import { IMAGES } from "@/components/site/images";
 import { WhatsAppIcon } from "@/components/site/whatsapp";
@@ -10,55 +10,41 @@ const R = IMAGES.ranthambore;
 
 const SERVICES = [
   {
-    title: "Sanctuary safari",
-    body: "Morning and afternoon safaris into Ranthambore National Park. We handle the permits.",
-    image: R.safari,
-    alt: "A tiger resting on a fallen log",
-    cls: "lg:col-span-2 lg:row-span-2",
-    big: true,
-  },
-  {
     title: "Hotels & rooms",
     body: "From simple, clean rooms to resorts by the park gate — matched to your budget.",
     image: R.hotels,
     alt: "A heritage-style hotel room with a carved wooden bed",
-    cls: "lg:col-span-2",
-  },
-  {
-    title: "Gypsy & Canter",
-    body: "6-seat Gypsys or 20-seat Canters.",
-    image: R.vehicles,
-    alt: "Safari vehicles on a forest track",
-    cls: "",
+    cls: "lg:col-span-2 lg:row-span-2",
+    big: true,
   },
   {
     title: "Photography & video",
-    body: "Wildlife photographers who know the park.",
+    body: "Photographers and videographers who know Ranthambore.",
     image: R.photography,
-    alt: "A tiger resting in a tree",
+    alt: "A videographer filming outdoors",
     cls: "",
   },
   {
     title: "Wedding photo shoots",
-    body: "Pre-wedding and wedding shoots among Ranthambore's forts, lakes and havelis.",
+    body: "Pre-wedding and wedding shoots among forts, lakes and havelis.",
     image: R.wedding,
     alt: "A couple in traditional Indian wedding attire",
-    cls: "lg:col-span-2",
+    cls: "",
   },
 ];
 
 const STEPS = [
   { n: "01", title: "Send a request", body: "Use the form below or WhatsApp us — dates, guests, and what you need." },
-  { n: "02", title: "We check & quote", body: "We check permit and room availability and send a clear quote." },
-  { n: "03", title: "Confirm", body: "Share ID details for each guest (passport for foreign nationals). We book the permits." },
-  { n: "04", title: "Enjoy the jungle", body: "We stay on WhatsApp through your trip — pick-ups, timings, anything you need." },
+  { n: "02", title: "We check & quote", body: "We check room or photographer availability and send a clear quote." },
+  { n: "03", title: "Confirm", body: "Confirm by phone or WhatsApp and we hold your room or shoot date. Foreign guests: please carry your passport." },
+  { n: "04", title: "Enjoy your stay", body: "We stay on WhatsApp through your trip — pick-ups, timings, anything you need." },
 ];
 
 export function RanthamboreBody() {
   return (
     <div className="bg-[var(--forest)] text-[var(--paper)]">
       {/* Services bento */}
-      <section id="safari-services" className="py-24 md:py-32">
+      <section id="stays" className="py-24 md:py-32">
         <div className="container-soft">
           <FadeIn className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
             <div className="max-w-2xl">
@@ -114,94 +100,8 @@ export function RanthamboreBody() {
         </div>
       </section>
 
-      {/* Safari guide */}
-      <section id="safari-guide" className="pb-24 md:pb-32">
-        <div className="container-soft grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <FadeIn className="lg:col-span-5 lg:sticky lg:top-28">
-            <p className="font-sans text-[11px] uppercase tracking-[0.4em] text-[var(--gold)] mb-5">Safari guide</p>
-            <h2 className="font-serif text-4xl md:text-5xl leading-[1.05] text-[var(--paper)]">
-              Good to know before you book.
-            </h2>
-            <div className="mt-8 relative overflow-hidden rounded-3xl aspect-[4/3]">
-              <img
-                src={R.fort}
-                alt="Weathered red stone gateway of Ranthambore Fort"
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-            </div>
-          </FadeIn>
-
-          <div className="lg:col-span-7 space-y-4">
-            <FadeIn>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  {
-                    icon: <CarFront className="w-6 h-6" />,
-                    name: "Gypsy",
-                    body: "Open 4×4, up to 6 guests. Quieter and more flexible — best for photographers and small groups.",
-                  },
-                  {
-                    icon: <Bus className="w-6 h-6" />,
-                    name: "Canter",
-                    body: "Open bus, up to 20 guests. Easier to get on busy dates, great value for families and groups.",
-                  },
-                ].map((v) => (
-                  <div key={v.name} className="rounded-3xl bg-[var(--forest-soft)] border border-[var(--paper)]/10 p-6">
-                    <span className="text-[var(--gold)]">{v.icon}</span>
-                    <p className="mt-4 font-serif text-2xl text-[var(--paper)]">{v.name}</p>
-                    <p className="mt-1.5 font-sans text-sm text-[var(--paper)]/70 leading-relaxed">{v.body}</p>
-                  </div>
-                ))}
-              </div>
-            </FadeIn>
-            {[
-              {
-                icon: <Clock className="w-5 h-5" />,
-                title: "Two shifts a day",
-                body: "A morning and an afternoon safari, about 3 hours each. Exact timings change with the season — we'll confirm yours.",
-              },
-              {
-                icon: <MapPinned className="w-5 h-5" />,
-                title: "Zones & season",
-                body: "The park is split into zones allotted at booking. Core zones usually close for the monsoon (roughly July–September); some outer zones stay open.",
-              },
-              {
-                icon: <Binoculars className="w-5 h-5" />,
-                title: "Book early",
-                body: "Permits are limited and popular dates — winter holidays, long weekends — go fast. Send your request as soon as your dates are fixed.",
-              },
-            ].map((f, i) => (
-              <FadeIn key={f.title} delay={(i + 1) * 70}>
-                <div className="flex gap-5 rounded-3xl bg-[var(--forest-soft)] border border-[var(--paper)]/10 p-6">
-                  <span className="mt-1 text-[var(--gold)]">{f.icon}</span>
-                  <div>
-                    <p className="font-serif text-2xl text-[var(--paper)]">{f.title}</p>
-                    <p className="mt-1.5 font-sans text-sm text-[var(--paper)]/70 leading-relaxed">{f.body}</p>
-                  </div>
-                </div>
-              </FadeIn>
-            ))}
-            <FadeIn delay={300}>
-              <div className="rounded-3xl border border-[var(--gold)]/40 bg-[var(--gold)]/10 p-6 md:p-7">
-                <div className="flex items-center gap-3">
-                  <Globe className="w-5 h-5 text-[var(--gold)]" />
-                  <p className="font-serif text-2xl text-[var(--paper)]">For foreign guests</p>
-                </div>
-                <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 font-sans text-sm text-[var(--paper)]/80 leading-relaxed list-disc pl-5 marker:text-[var(--gold)]">
-                  <li>Safari permits are booked against your passport — carry it on the day.</li>
-                  <li>Permit fees for foreign nationals differ from Indian rates; your quote shows the final price.</li>
-                  <li>We reply by email and WhatsApp, in English, usually within a day.</li>
-                  <li>We can arrange hotel, safari and station or airport pick-up together.</li>
-                </ul>
-              </div>
-            </FadeIn>
-          </div>
-        </div>
-      </section>
-
       {/* Steps */}
-      <section id="safari-steps" className="pb-24 md:pb-32">
+      <section id="stays-steps" className="pb-24 md:pb-32">
         <div className="container-soft">
           <FadeIn>
             <p className="font-sans text-[11px] uppercase tracking-[0.4em] text-[var(--gold)] mb-5">How booking works</p>
@@ -226,7 +126,7 @@ export function RanthamboreBody() {
           <FadeIn className="lg:col-span-4">
             <p className="font-sans text-[11px] uppercase tracking-[0.4em] text-[var(--gold)] mb-5">Booking request</p>
             <h2 className="font-serif text-4xl md:text-5xl leading-[1.05] text-[var(--paper)]">
-              Safari & hotel booking.
+              Stays & shoots booking.
             </h2>
             <p className="mt-5 font-sans text-base text-[var(--paper)]/75 leading-relaxed">
               For Indian and foreign travellers. Send your details and we&apos;ll

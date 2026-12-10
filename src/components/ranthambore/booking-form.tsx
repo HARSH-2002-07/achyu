@@ -9,14 +9,12 @@ import { cn } from "@/lib/utils";
 import { whatsappLink } from "@/lib/contact";
 
 const SERVICES = [
-  "Safari",
   "Hotel / rooms",
   "Photography & videography",
   "Wedding photo shoot",
 ] as const;
 
 const NATIONALITIES = ["Indian", "Foreign national"] as const;
-const VEHICLES = ["Gypsy (6 seats)", "Canter (20 seats)", "Either"] as const;
 
 type FormState = {
   services: string[];
@@ -27,13 +25,12 @@ type FormState = {
   guests: string;
   arrival: string;
   departure: string;
-  vehicle: string;
   message: string;
   company: string; // honeypot
 };
 
 const EMPTY: FormState = {
-  services: ["Safari"],
+  services: ["Hotel / rooms"],
   name: "",
   phone: "",
   email: "",
@@ -41,7 +38,6 @@ const EMPTY: FormState = {
   guests: "2",
   arrival: "",
   departure: "",
-  vehicle: "",
   message: "",
   company: "",
 };
@@ -124,7 +120,6 @@ export function BookingForm() {
       services: f.services.includes(s) ? f.services.filter((x) => x !== s) : [...f.services, s],
     }));
 
-  const wantsSafari = form.services.includes("Safari");
   const wantsHotel = form.services.includes("Hotel / rooms");
   const today = new Date().toISOString().slice(0, 10);
 
@@ -254,7 +249,7 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-x-6 gap-y-4 items-end">
+      <div>
         <fieldset>
           <legend className="font-sans text-sm text-[var(--charcoal)] mb-2">
             Nationality <span className="text-[var(--terracotta)]">*</span>
@@ -267,18 +262,6 @@ export function BookingForm() {
             onToggle={(o) => update("nationality", o as FormState["nationality"])}
           />
         </fieldset>
-        {wantsSafari && (
-          <fieldset>
-            <legend className="font-sans text-sm text-[var(--charcoal)] mb-2">Safari vehicle</legend>
-            <Pills
-              name="vehicle"
-              type="radio"
-              options={VEHICLES}
-              isOn={(o) => form.vehicle === o}
-              onToggle={(o) => update("vehicle", o)}
-            />
-          </fieldset>
-        )}
       </div>
 
       <div className={cn("grid grid-cols-2 gap-4", wantsHotel ? "md:grid-cols-3" : "md:grid-cols-2")}>
@@ -323,7 +306,7 @@ export function BookingForm() {
           rows={2}
           value={form.message}
           onChange={(e) => update("message", e.target.value)}
-          placeholder="Rooms needed, budget, morning or afternoon safari, questions…"
+          placeholder="Rooms needed, budget, shoot ideas, questions…"
           className={cn(fieldCls, "resize-none")}
         />
       </Field>
@@ -352,7 +335,7 @@ export function BookingForm() {
         <span className="font-sans text-xs text-[var(--charcoal)]/55 text-center sm:text-left">
           No payment now — we confirm availability first. Prefer chat?{" "}
           <a
-            href={whatsappLink("Hi Achyu, I'd like to book a Ranthambore safari.")}
+            href={whatsappLink("Hi Achyu, I'd like to book a stay or shoot in Ranthambore.")}
             target="_blank"
             rel="noopener noreferrer"
             className="underline underline-offset-2 hover:text-[var(--charcoal)]"

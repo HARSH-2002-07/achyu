@@ -27,21 +27,8 @@ export default function Home() {
         <Worlds />
 
         <Chapter
-          id="ranthambore"
-          n="01"
-          title="Achyu"
-          accent="Ranthambore"
-          body="Tiger safaris, a good place to stay, and someone local to sort it all out — for travellers from across India and around the world."
-          image={IMAGES.ranthambore.chapter}
-          alt="Lake and forest of Ranthambore seen through an opening in the fort wall"
-          tags={["Sanctuary safari", "Hotels & rooms", "Gypsy & Canter", "Photography", "Wedding shoots"]}
-          cta={{ href: "#book", label: "Book a safari or stay" }}
-        />
-        <RanthamboreBody />
-
-        <Chapter
           id="events"
-          n="02"
+          n="01"
           title="Achyu"
           accent="Events"
           body="Weddings, birthdays, and the parties in between — planned so they feel like you. Unhurried, warm, and a little personal."
@@ -56,6 +43,19 @@ export default function Home() {
         <Gallery />
         <Calendar />
         <Consultation />
+
+        <Chapter
+          id="ranthambore"
+          n="02"
+          title="Achyu"
+          accent="Ranthambore"
+          body="A good place to stay near the park, and photographers who know Ranthambore — for travellers from across India and around the world."
+          image={IMAGES.ranthambore.chapter}
+          alt="Lake and forest of Ranthambore seen through an opening in the fort wall"
+          tags={["Hotels & rooms", "Photography & video", "Wedding shoots"]}
+          cta={{ href: "#book", label: "Book a stay or shoot" }}
+        />
+        <RanthamboreBody />
 
         <ContactSection />
       </main>

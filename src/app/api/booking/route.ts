@@ -2,11 +2,10 @@ import { NextResponse } from "next/server";
 import { EMAIL_RE, renderEnquiry, sendMail, str } from "@/lib/mail";
 
 /**
- * Achyu Ranthambore booking request (safari, hotel, photography).
+ * Achyu Ranthambore booking request (hotel, photography, wedding shoot).
  * Emails the request to MAIL_TO with Reply-To set to the guest.
  */
 const SERVICES = [
-  "Safari",
   "Hotel / rooms",
   "Photography & videography",
   "Wedding photo shoot",
@@ -40,7 +39,6 @@ export async function POST(request: Request) {
   if (nationality !== "Indian" && nationality !== "Foreign national")
     return bad("Please choose Indian or foreign national.");
 
-  const wantsSafari = services.includes("Safari");
   const wantsHotel = services.includes("Hotel / rooms");
   const arrival = str(body?.arrival, 20);
   const departure = wantsHotel ? str(body?.departure, 20) : "";
@@ -57,7 +55,6 @@ export async function POST(request: Request) {
     ["Guests", str(String(body?.guests ?? ""), 4)],
     [wantsHotel ? "Check-in" : "Date", arrival],
     ["Check-out", departure],
-    ["Safari vehicle", wantsSafari ? str(body?.vehicle, 40) : ""],
     ["Message", str(body?.message, 4000)],
   ];
 

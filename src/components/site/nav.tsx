@@ -11,17 +11,16 @@ export interface NavLink {
 }
 
 export const NAV_LINKS: (NavLink & { key: string })[] = [
-  { key: "ranthambore", href: "#ranthambore", label: "Ranthambore" },
   { key: "events", href: "#events", label: "Events" },
+  { key: "ranthambore", href: "#ranthambore", label: "Ranthambore" },
   { key: "contact", href: "#contact", label: "Contact" },
 ];
 
 /** Which nav item each section on the page belongs to. */
 const SECTION_TO_NAV: Record<string, string> = {
   ranthambore: "ranthambore",
-  "safari-services": "ranthambore",
-  "safari-guide": "ranthambore",
-  "safari-steps": "ranthambore",
+  stays: "ranthambore",
+  "stays-steps": "ranthambore",
   book: "ranthambore",
   events: "events",
   craft: "events",
@@ -128,10 +127,10 @@ export function SiteNav() {
         </ul>
 
         <a
-          href="#book"
+          href="#consult"
           className="hidden lg:inline-flex items-center rounded-full bg-[var(--terracotta)] px-5 py-2.5 text-sm font-medium text-[var(--paper)] shadow-[0_6px_20px_-8px_rgba(201,123,92,0.7)] hover:bg-[var(--terracotta-deep)] transition-colors"
         >
-          Book a safari
+          Plan an event
         </a>
 
         <button
@@ -168,11 +167,11 @@ export function SiteNav() {
           ))}
           <li className="pt-4">
             <a
-              href="#book"
+              href="#consult"
               onClick={() => setOpen(false)}
               className="block text-center rounded-full bg-[var(--terracotta)] px-5 py-3 text-sm font-medium text-[var(--paper)]"
             >
-              Book a safari
+              Plan an event
             </a>
           </li>
         </ul>

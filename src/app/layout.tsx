@@ -18,14 +18,14 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Achyu Group — Ranthambore safaris, hotels & events",
+  title: "Achyu Group — Events, Ranthambore stays & photo shoots",
   description:
-    "Achyu Group, Ranthambore Road: book Ranthambore tiger safaris, hotels, Gypsy & Canter and photography with Achyu Ranthambore, and plan weddings and events with Achyu Events.",
+    "Achyu Group, Ranthambore Road: plan weddings, birthdays and events with Achyu Events, and book hotels, photography and wedding shoots in Ranthambore.",
   authors: [{ name: "Achyu Group" }],
   openGraph: {
     title: "Achyu Group",
     description:
-      "Ranthambore safaris, hotels and photography, and events planned with care.",
+      "Events planned with care, plus stays and photo shoots in Ranthambore.",
     siteName: "Achyu Group",
     type: "website",
   },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Achyu Group",
     description:
-      "Ranthambore safaris, hotels and photography, and events planned with care.",
+      "Events planned with care, plus stays and photo shoots in Ranthambore.",
   },
 };
 
