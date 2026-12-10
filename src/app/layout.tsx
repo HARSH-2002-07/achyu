@@ -18,31 +18,22 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "The Achyu Event Planner — weddings & gatherings, planned with care",
+  title: "Achyu Group — Ranthambore safaris, hotels & events",
   description:
-    "The Achyu Event Planner is a small studio for weddings, gatherings, private parties, and the events that don't quite fit a label. Unhurried, warm, and a little personal.",
-  keywords: [
-    "event planner",
-    "boutique events",
-    "wedding planner",
-    "corporate events",
-    "private celebrations",
-    "bespoke soirées",
-    "The Achyu Event Planner",
-  ],
-  authors: [{ name: "The Achyu Event Planner" }],
+    "Achyu Group, Ranthambore Road: book Ranthambore tiger safaris, hotels, Gypsy & Canter and photography with Achyu Ranthambore, and plan weddings and events with Achyu Events.",
+  authors: [{ name: "Achyu Group" }],
   openGraph: {
-    title: "The Achyu Event Planner",
+    title: "Achyu Group",
     description:
-      "A small event studio for weddings and gatherings — unhurried, warm, and a little personal.",
-    siteName: "The Achyu Event Planner",
+      "Ranthambore safaris, hotels and photography, and events planned with care.",
+    siteName: "Achyu Group",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Achyu Event Planner",
+    title: "Achyu Group",
     description:
-      "A small event studio for weddings and gatherings — unhurried, warm, and a little personal.",
+      "Ranthambore safaris, hotels and photography, and events planned with care.",
   },
 };
 

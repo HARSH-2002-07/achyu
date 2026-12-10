@@ -74,6 +74,9 @@
   --dusk: #d4a5a5;           /* dusk pink */
   --dusk-deep: #c98b8b;      /* deeper dusk */
   --charcoal: #3a3530;       /* warm charcoal text */
+  --forest: #1d2620;         /* Ranthambore chapter background */
+  --forest-soft: #27332a;    /* raised surfaces on forest */
+  --gold: #d9b46a;           /* jungle-light accent */
 
   /* shadcn semantic mapping (light) */
   --background: #faf7f2;
@@ -231,8 +234,8 @@
 }
 
 @keyframes toastIn {
-  from { opacity: 0; transform: translateY(16px) translateX(-50%); }
-  to { opacity: 1; transform: translateY(0) translateX(-50%); }
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .animate-toast-in {
   animation: toastIn 500ms ease forwards;
@@ -265,4 +268,25 @@
     padding-left: 2.5rem;
     padding-right: 2.5rem;
   }
+}
+
+/* ---------- Achyu group landing ---------- */
+@keyframes heroProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.hero-progress {
+  animation-name: heroProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Anchor targets clear the fixed nav */
+section[id] { scroll-margin-top: 4.5rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress { animation: none; width: 100%; }
 }

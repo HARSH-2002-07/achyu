@@ -1,55 +1,49 @@
 /**
- * Imagery for The Achyu Event Planner.
- * All URLs are OSS-hosted and verified reachable (HTTP 200).
+ * All imagery for the Achyu site.
+ *
+ * Photos are from Unsplash (free licence, https://unsplash.com/license).
+ * To use your own: drop files into /public (e.g. /public/photos/tiger.jpg)
+ * and replace the value with "/photos/tiger.jpg".
  */
-export const IMAGES = {
-  // Hero — elegant wedding reception tablescape, clearly an event scene
-  hero: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9d89f59b117f.jpg",
+const u = (id: string, w = 1600) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
-  craft: {
-    weddings:
-      "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dd2e77701baa.jpg",
-    // outdoor garden wedding ceremony with floral arch
-    birthdays:
-      "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aa084992761c.jpg",
-    // warm birthday celebration with cake and decorations
-    parties:
-      "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/74d614849bc2.jpg",
-    // elegant dinner party table with linen and candlelight
-    corporate:
-      "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c48b392c6958.jpg",
-    // corporate gathering, warm tones
+export const IMAGES = {
+  // Group hero slideshow
+  heroSlides: {
+    safari: u("1771922366364-ac57a091dc34", 2200), // tiger walking towards a safari jeep
+    stays: u("1695124571367-bfa0878685c5", 2200), // resort pool among green trees
+    events: u("1587271407850-8d438ca9fdf2", 2200), // wedding ritual under a floral canopy
+    shoots: u("1630526720753-aa4e71acf67d", 2200), // couple in traditional wedding attire
   },
 
-  // "How we work" — planner's flat-lay: notebook, stationery, florals
-  process:
-    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c152f18ff254.jpg",
+  ranthambore: {
+    chapter: u("1788847099375-b67141fb00d0", 2200), // lake and forest seen through a fort wall
+    safari: u("1615824996195-f780bba7cfab"), // tiger resting on a log
+    hotels: u("1676193360826-efb5a8dfbb8c"), // heritage hotel room
+    vehicles: u("1554380726-5bd6b17b42e5"), // safari vehicles on a forest track
+    photography: u("1655980868066-027183c6f464"), // tiger in a tree
+    wedding: u("1630526720753-aa4e71acf67d"), // couple in traditional attire
+    fort: u("1788847099240-0870b07e90ad"), // red stone gateway
+    tigerRoad: u("1690792422227-95d9afa03027"), // tiger crossing a forest road
+  },
 
-  // "From past events" gallery
-  gallery: [
-    {
-      src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/29bb0bbe14cb.jpg",
-      caption: "Garden wedding",
+  events: {
+    chapter: u("1772127822562-a898d9f5733c", 2200), // outdoor ceremony set-up
+    craft: {
+      weddings: u("1587271636175-90d58cdad458"), // couple under a floral canopy
+      birthdays: u("1741969494307-55394e3e4071"), // birthday with balloons
+      parties: u("1772127822514-682aeffcc0d3"), // outdoor reception tables
+      corporate: u("1708606811579-23b18fc48007"), // decorated stage with chandelier
     },
-    {
-      src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6056d7e78bed.jpg",
-      caption: "Birthday dinner",
-    },
-    {
-      src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fafa63af17d1.jpg",
-      caption: "Candlelit party",
-    },
-    {
-      src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1a01251009b5.jpg",
-      caption: "Outdoor ceremony",
-    },
-    {
-      src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a1c977467934.jpg",
-      caption: "Milestone night",
-    },
-    {
-      src: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/df8c8720df5b.jpg",
-      caption: "Long table, set",
-    },
-  ],
+    process: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c152f18ff254.jpg",
+    gallery: [
+      { src: u("1610173827043-9db50e0d8ef9", 1200), caption: "The bride" },
+      { src: u("1621801306185-8c0ccf9c8eb8", 1200), caption: "Mehendi" },
+      { src: u("1729237261091-bae8eba0c60c", 1200), caption: "Candlelit evening" },
+      { src: u("1589463349208-95817c91f971", 1200), caption: "Marigold & colour" },
+      { src: u("1735052712489-f45220126a0c", 1200), caption: "The walk" },
+      { src: u("1745573673416-66e829644ae9", 1200), caption: "Stage, set" },
+    ],
+  },
 } as const;

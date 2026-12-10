@@ -112,7 +112,7 @@ export function ChimeOnboarding() {
     <div
       role="dialog"
       aria-label="Sound preference"
-      className="fixed bottom-5 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-md"
+      className="fixed bottom-24 sm:bottom-5 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-md"
       style={{ transform: "translateX(-50%)" }}
     >
       <div className="animate-toast-in rounded-2xl bg-[var(--charcoal)] text-[var(--paper)] shadow-[0_20px_60px_-20px_rgba(58,53,48,0.55)] border border-[var(--paper)]/10 overflow-hidden">

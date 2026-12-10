@@ -32,6 +32,7 @@ export function Consultation() {
     eventType: "",
     preferredDate: "",
     vision: "",
+    company: "",
   });
 
   const update = (key: keyof typeof form, value: string) =>
@@ -122,6 +123,7 @@ export function Consultation() {
                         eventType: "",
                         preferredDate: "",
                         vision: "",
+                        company: "",
                       });
                     }}
                     className="mt-7 inline-flex items-center justify-center rounded-full border border-[var(--charcoal)]/25 px-6 py-2.5 text-sm font-medium text-[var(--charcoal)] hover:bg-[var(--sand)]/60 transition-colors"
@@ -131,6 +133,17 @@ export function Consultation() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6" noValidate>
+                  {/* Honeypot for bots — hidden from people and screen readers */}
+                  <input
+                    type="text"
+                    name="company"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    className="hidden"
+                    value={form.company}
+                    onChange={(e) => update("company", e.target.value)}
+                  />
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
                     <div className="space-y-2">
                       <Label htmlFor="name" className="text-[var(--charcoal)] font-sans text-sm">
@@ -171,7 +184,7 @@ export function Consultation() {
                         type="tel"
                         value={form.phone}
                         onChange={(e) => update("phone", e.target.value)}
-                        placeholder="+1 (555) 000-0000"
+                        placeholder="+91 98765 43210"
                         className="bg-[var(--paper)] border-[var(--border)] focus-visible:ring-[var(--terracotta)]/40"
                       />
                     </div>

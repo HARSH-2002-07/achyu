@@ -62,7 +62,7 @@ export function Process() {
 
             <div className="mt-8 kenburns-hover-wrap relative overflow-hidden rounded-2xl border border-[var(--border)]/70 aspect-[4/3]">
               <img
-                src={IMAGES.process}
+                src={IMAGES.events.process}
                 alt="Event planner's flat-lay with notebook, stationery and florals on a table"
                 loading="lazy"
                 className="kenburns-img w-full h-full object-cover"

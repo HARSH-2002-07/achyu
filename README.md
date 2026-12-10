@@ -1,42 +1,61 @@
-# The Achyu Event Planner
+# Achyu Group website
 
-A calm, intentional landing page for a boutique event-planning studio —
-weddings, birthdays, parties and work events. Built with Next.js 16,
-React 19, Tailwind CSS 4 and a handful of Radix UI primitives.
+The website for the Achyu group of businesses. Built with Next.js 16, React 19,
+Tailwind CSS 4 and a handful of Radix UI primitives.
 
-## What's inside
+## How the site is laid out
 
-- **Hero** — split layout with a slow "breath-cycle" background image
-- **What We Plan** — Weddings / Birthdays / Parties & Anniversaries / Work & Corporate
-- **How We Work** — a 4-step process (Say hello → Plan together → Set up → You enjoy)
-- **From Past Events** — a masonry gallery with Ken Burns hover zoom
-- **Availability** — expandable calendar rows (venue + prerequisites)
-- **Say Hello** — a free consultation form (posts to a mock API route)
-- Opt-in scroll chime (Web Audio API), fade-up-on-scroll animations
+The whole site is **one continuous page** at `/`, so visitors never jump between separate pages:
 
-No database. No auth. No AI. The consultation form posts to
-`/api/consultation`, which just returns `{ success: true }`.
+1. **Hero**: a full-screen slideshow (safari, stays, celebrations, photo shoots)
+2. **Two worlds**: image panels for Achyu Ranthambore and Achyu Events
+3. **Chapter 01, Achyu Ranthambore**: services, safari guide, how booking works, and the safari + hotel booking form (`#book`)
+4. **Chapter 02, Achyu Events**: what we plan, how we work, gallery, availability, and the consultation form (`#consult`)
+5. **Contact**: phone, WhatsApp, email, address and a map
 
-## Requirements
+The nav highlights the business you're currently scrolling through. The old `/events` and
+`/ranthambore` URLs redirect to their chapters (`/#events`, `/#ranthambore`).
 
-- Node.js 18.18+ (Node 20+ recommended)
-- npm (or pnpm / yarn / bun — use whichever you prefer)
+| API route | Purpose |
+|---|---|
+| `/api/booking` | Emails Ranthambore booking requests |
+| `/api/consultation` | Emails Events consultation requests |
+
+## Contact details
+
+Phone, email, address and WhatsApp live in **`src/lib/contact.ts`**.
+
+## Email (forms → inbox)
+
+Both forms send email through [Resend](https://resend.com).
+
+1. Create a free Resend account and an API key.
+2. Copy `.env.example` to `.env.local` and set `RESEND_API_KEY`.
+3. In production, set the same variables in your host (e.g. Vercel → Settings → Environment Variables).
+
+| Variable | Purpose |
+|---|---|
+| `RESEND_API_KEY` | Required in production. |
+| `MAIL_TO` | Inbox that receives enquiries (default `kasanasawariya@gmail.com`). |
+| `MAIL_FROM` | Sender. If you leave it empty, Resend's test sender `onboarding@resend.dev` is used. That sender **only delivers to the email the Resend account was created with**, so either sign up to Resend with the `MAIL_TO` address, or verify your own domain in Resend and set `MAIL_FROM` to an address on it. |
+
+Each email has **Reply-To** set to the guest's address, so you can hit Reply to answer them.
+Without `RESEND_API_KEY`, `npm run dev` prints the email to the terminal instead of sending it.
+In production it returns an error, so a missing key never silently drops a booking.
+
+## Photos
+
+All images are set in **`src/components/site/images.ts`**. They're currently free Unsplash photos.
+To use the client's own, put files in `public/photos/` and replace the URLs with `/photos/your-file.jpg`.
 
 ## Run it locally
 
 ```bash
-# 1. unzip
-unzip achyu-event-planner.zip
-cd achyu-event-planner
-
-# 2. install dependencies
 npm install
-
-# 3. start the dev server
 npm run dev
 ```
 
-Then open **http://localhost:3000** in your browser.
+Then open http://localhost:3000.
 
 ## Build for production
 
@@ -45,42 +64,21 @@ npm run build
 npm run start
 ```
 
-This serves the production build at http://localhost:3000.
-
-## Tech stack
-
-| | |
-|---|---|
-| Framework | Next.js 16 (App Router) |
-| UI | React 19, Tailwind CSS 4, Radix UI, lucide-react |
-| Fonts | Cormorant Garamond (headings) + Inter (body), via `next/font` |
-| Language | TypeScript |
-
 ## Project structure
 
 ```
 src/
   app/
-    layout.tsx              # root layout + fonts + metadata
-    page.tsx                # the landing page (assembles all sections)
-    globals.css             # theme tokens, colors, animations
-    api/consultation/route.ts  # mock form endpoint
+    page.tsx                  # the single landing page (assembles every section)
+    api/booking/route.ts      # Ranthambore booking -> email
+    api/consultation/route.ts # Events consultation -> email
+    layout.tsx, globals.css
   components/
-    site/                   # the page sections (hero, craft, process, gallery, …)
-    ui/                     # the few shadcn/ui primitives used (input, select, …)
-  hooks/use-toast.ts
-  lib/utils.ts
+    group/                    # hero slideshow, business panels, chapter opener, contact
+    ranthambore/              # Ranthambore chapter body + booking form
+    site/                     # nav, footer, Events sections, images, WhatsApp button
+    ui/                       # shadcn/ui primitives
+  lib/
+    contact.ts                # contact details
+    mail.ts                   # Resend email helper
 ```
-
-## Customising
-
-- **Colors / fonts / animations** live in `src/app/globals.css` (CSS variables
-  like `--terracotta`, `--sage`, the `breath` keyframe, etc.).
-- **Images** are defined in `src/components/site/images.ts` — swap the URLs
-  there to use your own photos.
-- **Event types, calendar slots, process steps** are plain data arrays at the
-  top of their respective components (`craft.tsx`, `calendar.tsx`, `process.tsx`).
-
----
-
-© The Achyu Event Planner. Made by hand, with care.
